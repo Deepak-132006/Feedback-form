@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Feedback Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>We Value Your Feedback</h1>
+        <p class="subtitle">Fill out the form below — your response is saved to our records.</p>
+
+        <!-- This form is submitted with the HTTP POST method.
+             It is handled by FeedbackServlet.java's doPost() method,
+             mapped to the URL /submitFeedback (see web.xml). -->
+        <form id="feedbackForm" action="submitFeedback" method="post">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="rating">How would you rate us?</label>
+                <select id="rating" name="rating" required>
+                    <option value="" disabled selected>Select a rating</option>
+                    <option value="5">Excellent</option>
+                    <option value="4">Good</option>
+                    <option value="3">Average</option>
+                    <option value="2">Poor</option>
+                    <option value="1">Very Poor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="feedback">Your Feedback</label>
+                <textarea id="feedback" name="feedback" rows="5" placeholder="Tell us what you think..." required></textarea>
+            </div>
+
+            <button type="submit">Submit Feedback</button>
+        </form>
+        <p id="errorMsg" class="error"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
